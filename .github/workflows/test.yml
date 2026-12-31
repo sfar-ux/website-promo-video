@@ -7,8 +7,8 @@ jobs:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with: { node-version: 20 }
       - run: node skills/website-promo-video/scripts/new.mjs promo-video
       - run: npx tsc
@@ -25,5 +25,5 @@ jobs:
       - run: npm run render -- tall
         if: matrix.os == 'ubuntu-latest'
         working-directory: promo-video
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with: { name: "film-${{ matrix.os }}", path: "promo-video/out/*.*" }

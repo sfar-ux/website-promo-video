@@ -1,5 +1,7 @@
 # Website Promo Video
 
+[![test](https://github.com/sfar-ux/website-promo-video/actions/workflows/test.yml/badge.svg)](https://github.com/sfar-ux/website-promo-video/actions/workflows/test.yml) [![skills.sh](https://skills.sh/b/sfar-ux/website-promo-video)](https://skills.sh/sfar-ux/website-promo-video) [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f7a4d)](LICENSE)
+
 **Give your coding agent a URL. Get an animated ad for your website, for YouTube and for Reels.**
 
 An open agent skill for **Claude Code, Codex, Antigravity**, Cursor, Gemini CLI, GitHub Copilot and every other agent that reads `SKILL.md`. It looks at your site, writes the story in your own words and colours, animates it in code, makes the music, checks every frame and renders the mp4s.
@@ -9,7 +11,7 @@ An open agent skill for **Claude Code, Codex, Antigravity**, Cursor, Gemini CLI,
 <p align="center"><sub>Made by this skill for a <a href="examples/fernly">made-up example site</a>. With sound: <a href="https://github.com/sfar-ux/website-promo-video/releases/latest">download the films</a>.</sub></p>
 
 - **16:9 and 9:16 from one file.** YouTube, X and LinkedIn; Instagram Reels, Shorts and TikTok. Words stay clear of the apps' buttons and captions.
-- **Music and effects in sync.** Computed on your machine, so there is nothing to license and no copyright claim to fear.
+- **Music and effects in sync.** Computed on your machine, no recordings or samples, so there is no music to license.
 - **No API keys, no accounts, no credits.** Node.js 20 or newer is all you install.
 - **Checked, not guessed.** A tool finds words that overflow, overlap, are too small or fall under app buttons, and numbers that are not on your site.
 - **Yours to change.** The film is one small `ad.json`, plus React if you want to draw your own scene.
