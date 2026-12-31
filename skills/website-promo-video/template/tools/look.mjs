@@ -1,0 +1,12 @@
+// node tools/look.mjs [wide|tall|both] [scenes|film|3.5,7,12]     One picture with many moments of the film, so that you can judge it with your own eyes.
+// scenes (default): every scene when it is complete. film: every half second. A list: exactly these seconds. Red areas in tall pictures lie under the buttons and captions of Reels, Shorts and TikTok.
+import fs from "node:fs"; import path from "node:path"; import { pathToFileURL } from "node:url"; import puppeteer from "puppeteer-core";
+import { FPS, settled } from "../src/timeline.mjs"; import { chrome, film, HERE, makeBundle, stills } from "./shared.mjs";
+const [shape = "both", what = "scenes"] = process.argv.slice(2), F = film(), times = what === "scenes" ? F.scenes.flatMap((s) => (s.type === "reveal" ? [s.at + s.turn - 0.6, settled(s)] : [s.at + Math.min(0.5, s.len / 4), settled(s)])) : what === "film" ? Array.from({ length: Math.ceil(F.length * 2) }, (_, i) => i / 2 + 0.04) : what.split(",").map(Number);
+const url = await makeBundle(), dir = path.join(HERE, "out/look"); fs.mkdirSync(dir, { recursive: true });
+const shapes = shape === "both" ? ["wide", "tall"] : [shape], jobs = shapes.flatMap((id) => times.map((t) => ({ id, t, frame: Math.max(1, Math.round(t * FPS)), file: path.join(dir, `${id}-${t.toFixed(2)}.jpg`) })));
+await stills(url, jobs, { scale: 0.4 });
+const browser = await puppeteer.launch({ executablePath: await chrome(), args: ["--no-sandbox", "--allow-file-access-from-files"] }), page = await browser.newPage();
+for (const id of shapes) { const tall = id === "tall", cols = tall ? 8 : 4, w = tall ? 236 : 472, html = `<body style="margin:0;background:#222;font:15px sans-serif;color:#fff;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:8px;padding:8px;width:max-content">${jobs.filter((j) => j.id === id).map((j) => `<div style="position:relative"><img src="${pathToFileURL(j.file)}" width="${w}" style="display:block">${tall ? '<i style="position:absolute;inset:0 0 87% 0;background:#f003"></i><i style="position:absolute;left:0;right:0;top:80%;height:20%;bottom:18px;background:#f003"></i>' : ""}<div>${j.t.toFixed(1)} s</div></div>`).join("")}`;
+  const f = path.join(dir, "sheet.html"); fs.writeFileSync(f, html); await page.setViewport({ width: cols * (w + 8) + 8, height: 800 }); await page.goto(pathToFileURL(f).href, { waitUntil: "load" }); const out = path.join(HERE, `out/look-${id}.png`); await page.screenshot({ path: out, fullPage: true }); console.log(out); }
+await browser.close(); process.exit(0);

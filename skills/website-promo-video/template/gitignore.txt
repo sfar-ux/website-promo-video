@@ -1,0 +1,6 @@
+node_modules
+out
+build
+site
+public/sound.wav
+src/voice.json

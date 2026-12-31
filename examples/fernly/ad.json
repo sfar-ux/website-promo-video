@@ -1,0 +1,19 @@
+{
+  "name": "Fernly",
+  "url": "fernly.example",
+  "tagline": "Keep every plant **alive.**",
+  "logo": "logo.svg",
+  "mood": "playful",
+  "theme": { "paper": "#f6f3ea", "ink": "#16241c", "main": "#1f7a4d", "pop": "#ffc83d", "extra": ["#ee7b52", "#a9d8ea", "#d9c7f2"], "radius": 32, "motif": "blobs" },
+  "steps": ["Snap it", "Place it", "Relax"],
+  "scenes": [
+    { "type": "pile", "look": "soft", "lines": ["Is it thirsty?", "Or drowning?"], "words": ["Yellow leaf?", "Water today?", "Too much sun?", "Who waters it?", "Is this mould?", "Bigger pot?", "Did I kill it?", "Why so droopy?", "Too dark here?", "Brown tips?", "Water it again?", "Is it asleep?", "Wrong soil?", "Feed it?"] },
+    { "type": "reveal", "text": "Your plants can't talk." },
+    { "type": "screen", "title": "Fernly talks for them.", "look": "extra2", "image": "shots/wide.png", "ratio": 0.625, "tallImage": "shots/phone.png", "tallRatio": 2.1674, "scroll": [0, 0.35], "click": [0.17, 0.68], "tallClick": [0.34, 0.6] },
+    { "type": "feature", "step": 1, "title": "Snap a photo.", "sub": "Fernly **names the plant** for you.", "look": "paper", "panel": { "kind": "form", "title": "New plant", "note": "Example", "fields": [{ "label": "Looks like", "value": "Boston fern" }, { "label": "Nickname", "value": "Fernando" }], "button": "Add plant", "done": "Added" } },
+    { "type": "feature", "step": 2, "title": "Say where it lives.", "sub": "The plan fits its light.", "look": "pop", "panel": { "kind": "bars", "title": "Light at home", "note": "Example", "rows": [{ "label": "Kitchen window", "value": 0.85, "text": "Bright" }, { "label": "Living room", "value": 0.55, "text": "Medium" }, { "label": "Hallway", "value": 0.2, "text": "Low" }] } },
+    { "type": "feature", "step": 3, "title": "One short list a day.", "sub": "Then get on with your life.", "look": "main", "panel": { "kind": "list", "press": 0, "rows": [{ "icon": "droplets", "title": "Water the fern", "sub": "Kitchen window", "action": "Now", "done": "Done" }, { "icon": "sun", "title": "Turn the monstera", "sub": "Living room", "text": "Noon" }, { "icon": "leaf", "title": "Feed the lemon tree", "sub": "Balcony", "text": "5 pm" }] } },
+    { "type": "cards", "title": "All a plant would ask for.", "look": "paper", "items": [{ "icon": "droplets", "title": "Watering plan", "text": "Follows the season and the weather." }, { "icon": "sun", "title": "Light check", "text": "See what grows in a corner." }, { "icon": "stethoscope", "title": "Leaf doctor", "text": "One thing to try first." }, { "icon": "palmtree", "title": "Holiday mode", "text": "Share the list with a neighbour." }, { "icon": "camera", "title": "Growth diary", "text": "One photo a month." }, { "icon": "sprout", "title": "Repot alarm", "text": "Know when roots need room." }] },
+    { "type": "end", "text": "Keep every plant alive.", "button": "Add your first plant", "look": "pop" }
+  ]
+}

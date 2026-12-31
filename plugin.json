@@ -1,0 +1,6 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "website-promo-video",
+  "version": "1.0.0",
+  "description": "Turn any website or app into an animated promo video: 16:9 ads and 9:16 Reels, Shorts and TikToks, with motion graphics and copyright-free music. No API keys."
+}

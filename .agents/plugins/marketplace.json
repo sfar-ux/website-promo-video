@@ -1,0 +1,12 @@
+{
+  "name": "website-promo-video",
+  "interface": { "displayName": "Website promo video" },
+  "plugins": [
+    {
+      "name": "website-promo-video",
+      "source": { "source": "url", "url": "https://github.com/sfar-ux/website-promo-video.git", "ref": "main" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

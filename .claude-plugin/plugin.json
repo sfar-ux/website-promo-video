@@ -1,0 +1,10 @@
+{
+  "name": "website-promo-video",
+  "version": "1.0.0",
+  "description": "Turn any website or app into an animated promo video: 16:9 ads and 9:16 Reels, Shorts and TikToks, with motion graphics and copyright-free music. No API keys.",
+  "author": { "name": "sfar-ux", "url": "https://github.com/sfar-ux" },
+  "homepage": "https://github.com/sfar-ux/website-promo-video",
+  "repository": "https://github.com/sfar-ux/website-promo-video",
+  "license": "MIT",
+  "keywords": ["video", "promo", "ad", "reels", "shorts", "tiktok", "remotion", "motion-graphics"]
+}

@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "website-promo-video",
+  "description": "Turn any website or app into an animated promo video: 16:9 ads and 9:16 Reels, Shorts and TikToks, with motion graphics and copyright-free music. No API keys.",
+  "owner": { "name": "sfar-ux", "url": "https://github.com/sfar-ux" },
+  "plugins": [
+    { "name": "website-promo-video", "source": "./", "description": "Turn any website or app into an animated promo video: 16:9 ads and 9:16 Reels, Shorts and TikToks, with motion graphics and copyright-free music. No API keys.", "category": "design", "keywords": ["video", "promo", "reels", "shorts", "remotion", "motion-graphics"] }
+  ]
+}

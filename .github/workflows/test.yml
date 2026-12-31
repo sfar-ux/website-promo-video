@@ -1,0 +1,29 @@
+name: test
+on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  film:
+    strategy: { fail-fast: false, matrix: { os: [ubuntu-latest, macos-latest, windows-latest] } }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node skills/website-promo-video/scripts/new.mjs promo-video
+      - run: npx tsc
+        working-directory: promo-video
+      - run: npm run capture -- ../examples/fernly/index.html
+        working-directory: promo-video
+      - run: cp ../examples/fernly/ad.json ad.json
+        shell: bash
+        working-directory: promo-video
+      - run: npm run check
+        working-directory: promo-video
+      - run: npm run look
+        working-directory: promo-video
+      - run: npm run render -- tall
+        if: matrix.os == 'ubuntu-latest'
+        working-directory: promo-video
+      - uses: actions/upload-artifact@v4
+        with: { name: "film-${{ matrix.os }}", path: "promo-video/out/*.*" }
