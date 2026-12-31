@@ -38,7 +38,7 @@ npx skills add sfar-ux/website-promo-video
 npx skills add sfar-ux/website-promo-video -a codex -g
 ```
 
-or as a plugin: `codex plugin marketplace add sfar-ux/website-promo-video`, then install it from `/plugins`. Call it with `$website-promo-video`.
+or as a plugin, see [Commands](#commands). Call it with `$website-promo-video`.
 </details>
 
 <details><summary><b>Antigravity</b></summary>
@@ -60,6 +60,42 @@ Copy the folder [`skills/website-promo-video`](skills/website-promo-video) to wh
 | Codex | `~/.agents/skills/` | `.agents/skills/` |
 | Antigravity | `~/.gemini/config/skills/` | `.agents/skills/` |
 </details>
+
+## Commands
+
+`-g` installs for all your projects. Leave it out, and run the command in a project's folder, to install for that project only.
+
+| | Claude Code | Codex | Antigravity |
+| --- | --- | --- | --- |
+| **Install** | `npx skills add sfar-ux/website-promo-video -a claude-code -g` | `npx skills add sfar-ux/website-promo-video -a codex -g` | `npx skills add sfar-ux/website-promo-video -a antigravity -g` |
+| **Call it** | `/website-promo-video` | `$website-promo-video` | `/website-promo-video` |
+
+The same for every agent:
+
+| To | Run |
+| --- | --- |
+| check Node.js (20 or newer) | `node --version` |
+| see installed skills | `npx skills list -g` |
+| update | `npx skills update website-promo-video -g` |
+| remove | `npx skills remove website-promo-video -g` |
+
+As a plugin:
+
+| | Claude Code (type it inside) | Codex (in a terminal) |
+| --- | --- | --- |
+| **1** | `/plugin marketplace add sfar-ux/website-promo-video` | `codex plugin marketplace add sfar-ux/website-promo-video` |
+| **2** | `/plugin install website-promo-video@website-promo-video` | `codex plugin add website-promo-video@website-promo-video` |
+
+Inside a film's folder (`promo-video/`), your agent runs these for you, and you can too:
+
+| Command | What it does |
+| --- | --- |
+| `npm run capture -- https://my-site.com` | reads colours, fonts, words, logo and screenshots from the site |
+| `npm run check` | finds words that do not fit, overlap or are too small |
+| `npm run look` | puts all scenes in one picture; `npm run look -- tall 3.5,7` shows exact seconds |
+| `npm run sound` | makes the music and effects |
+| `npm run studio` | opens the film to watch and change live |
+| `npm run render` | makes both films; `npm run render -- tall` or `-- wide` makes one |
 
 ## Use
 
