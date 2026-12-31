@@ -1,6 +1,6 @@
 # Website Promo Video
 
-[![test](https://github.com/sfar-ux/website-promo-video/actions/workflows/test.yml/badge.svg)](https://github.com/sfar-ux/website-promo-video/actions/workflows/test.yml) [![skills.sh](https://skills.sh/b/sfar-ux/website-promo-video)](https://skills.sh/sfar-ux/website-promo-video) [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f7a4d)](LICENSE)
+[![test](https://github.com/sfar-ux/website-promo-video/actions/workflows/test.yml/badge.svg)](https://github.com/sfar-ux/website-promo-video/actions/workflows/test.yml) [![licence: MIT](https://img.shields.io/badge/licence-MIT-1f7a4d)](LICENSE)
 
 **Give your coding agent a URL. Get an animated ad for your website, for YouTube and for Reels.**
 
